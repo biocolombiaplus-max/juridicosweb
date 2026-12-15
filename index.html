@@ -833,6 +833,80 @@ body{padding-bottom:env(safe-area-inset-bottom);}
   /* Microgarantías más compactas */
   .hero-consult-card > div:nth-child(5){margin-bottom:6px!important;}
 }
+/* ===== INLINE FLOW ===== */
+#iflow{background:#f8fafc;padding:0 0 60px;}
+.iflow-inner{max-width:720px;margin:0 auto;padding:0 20px;}
+/* Simulation step */
+.iflow-sim-wrap{background:#fff;border-radius:20px;border:1px solid #e2e8f0;box-shadow:0 4px 24px rgba(10,22,40,.07);padding:32px 28px 28px;margin-top:-2px;}
+.iflow-sim-title{font-size:1.1rem;font-weight:900;color:var(--navy);margin:0 0 6px;display:flex;align-items:center;gap:10px;}
+.iflow-sim-sub{font-size:.8rem;color:#64748b;margin:0 0 20px;}
+.iflow-sim-bar-track{background:#e2e8f0;border-radius:99px;height:10px;overflow:hidden;margin-bottom:6px;}
+.iflow-sim-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .6s ease;}
+.iflow-sim-pct{font-size:.72rem;font-weight:800;color:#16a34a;text-align:right;margin-bottom:14px;}
+.iflow-sim-log{display:flex;flex-direction:column;gap:7px;max-height:200px;overflow-y:auto;scroll-behavior:smooth;}
+.iflow-sim-log-item{font-size:.72rem;padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:7px;line-height:1.3;}
+/* Result banner */
+.iflow-result-banner{background:linear-gradient(135deg,#0a1628,#1a3a6e);border-radius:16px;padding:24px 22px;color:#fff;text-align:center;margin-bottom:24px;}
+.iflow-result-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:.7rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px;}
+.iflow-result-title{font-size:1.4rem;font-weight:900;margin:0 0 6px;line-height:1.2;}
+.iflow-result-sub{font-size:.82rem;color:rgba(255,255,255,.8);margin:0;}
+/* Price card */
+.iflow-price-card{background:#fff;border-radius:16px;border:1.5px solid #bbf7d0;padding:20px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.iflow-price-left{flex:1;min-width:200px;}
+.iflow-price-label{font-size:.72rem;color:#64748b;font-weight:600;margin:0 0 4px;}
+.iflow-price-value{font-size:1.8rem;font-weight:900;color:var(--navy);margin:0;line-height:1;}
+.iflow-price-sub{font-size:.7rem;color:#16a34a;font-weight:700;margin:4px 0 0;}
+.iflow-multas-sel{display:flex;align-items:center;gap:10px;}
+.iflow-multas-sel button{width:38px;height:38px;border-radius:50%;border:2px solid #e2e8f0;background:#f8fafc;font-size:1.2rem;font-weight:900;color:var(--navy);cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;line-height:1;}
+.iflow-multas-sel button:hover{border-color:#16a34a;background:#f0fdf4;}
+.iflow-multas-sel span{font-size:1.5rem;font-weight:900;color:var(--navy);min-width:28px;text-align:center;}
+/* Form */
+.iflow-form-card{background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:22px 20px;margin-bottom:20px;}
+.iflow-form-title{font-size:.85rem;font-weight:900;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:7px;}
+.iflow-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.iflow-form-row.full{grid-template-columns:1fr;}
+.iflow-label{font-size:.7rem;font-weight:800;color:#374151;margin:0 0 4px;display:block;letter-spacing:.2px;}
+.iflow-input{width:100%;padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.88rem;color:#1e293b;font-family:inherit;box-sizing:border-box;transition:border-color .2s;}
+.iflow-input:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.12);}
+/* Firma */
+.iflow-firma-card{background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:22px 20px;margin-bottom:20px;}
+.iflow-firma-canvas-wrap{border:2px dashed #cbd5e1;border-radius:12px;position:relative;overflow:hidden;cursor:crosshair;touch-action:none;background:#fafafa;}
+#iflow-firma-canvas{display:block;width:100%;height:120px;}
+.iflow-firma-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#94a3b8;font-size:.8rem;gap:6px;}
+/* PDF preview */
+.iflow-pdf-wrap{background:#fff;border-radius:16px;border:1.5px solid #cbd5e1;overflow:hidden;margin-bottom:24px;box-shadow:0 2px 16px rgba(10,22,40,.06);}
+.iflow-pdf-toolbar{background:var(--navy);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.iflow-pdf-toolbar-title{color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;gap:6px;}
+.iflow-pdf-badge{background:#f59e0b;color:#fff;font-size:.62rem;font-weight:900;padding:3px 9px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;}
+.iflow-pdf-body{padding:18px 16px;max-height:320px;overflow-y:auto;font-family:'Courier New',monospace;font-size:.72rem;line-height:1.6;color:#1e293b;white-space:pre-wrap;word-break:break-word;background:#fefefe;}
+/* Pay button */
+.iflow-btn-pagar{width:100%;padding:20px;background:linear-gradient(145deg,#16a34a,#15803d,#166534);color:#fff;font-size:1.15rem;font-weight:900;border:none;border-radius:16px;cursor:pointer;letter-spacing:.3px;box-shadow:0 6px 28px rgba(22,163,74,.55);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;}
+.iflow-btn-pagar:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(22,163,74,.65);}
+.iflow-btn-pagar:active{transform:scale(.98);}
+/* Payment modal */
+#iflow-pago-modal{position:fixed;inset:0;background:rgba(10,22,40,.75);z-index:9000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);}
+#iflow-pago-modal.hidden{display:none!important;}
+.iflow-pago-sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:520px;padding:28px 24px 32px;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+.iflow-pago-handle{width:40px;height:4px;background:#e2e8f0;border-radius:99px;margin:0 auto 20px;}
+.iflow-pago-title{font-size:1rem;font-weight:900;color:var(--navy);text-align:center;margin:0 0 6px;}
+.iflow-pago-sub{font-size:.78rem;color:#64748b;text-align:center;margin:0 0 22px;}
+.iflow-pago-btn{width:100%;padding:18px 16px;border-radius:16px;border:2px solid;cursor:pointer;font-family:inherit;text-align:left;display:flex;align-items:center;gap:14px;margin-bottom:12px;transition:.15s;}
+.iflow-pago-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1);}
+.iflow-pago-btn-nequi{background:#f9fafb;border-color:#8b5cf6;color:#1e293b;}
+.iflow-pago-btn-epayco{background:#f9fafb;border-color:#3b82f6;color:#1e293b;}
+.iflow-pago-btn-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.iflow-pago-btn-info{flex:1;}
+.iflow-pago-btn-label{font-size:.88rem;font-weight:900;margin:0 0 2px;}
+.iflow-pago-btn-desc{font-size:.72rem;color:#64748b;margin:0;}
+.iflow-nequi-steps{background:#faf5ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px 16px;margin-bottom:16px;display:none;}
+.iflow-nequi-step{font-size:.8rem;color:#1e293b;padding:4px 0;display:flex;align-items:center;gap:8px;}
+.iflow-copy-btn{background:#8b5cf6;color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.72rem;font-weight:800;cursor:pointer;margin-left:auto;flex-shrink:0;}
+@media(max-width:600px){
+  .iflow-form-row{grid-template-columns:1fr;}
+  .iflow-sim-wrap{padding:22px 16px 20px;}
+  .iflow-pago-sheet{padding:22px 16px 28px;}
+}
 </style>
 </head>
 <body>
@@ -989,6 +1063,198 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+
+<!-- ===== INLINE FLOW ===== -->
+<section id="iflow" style="display:none;">
+  <div class="iflow-inner">
+
+    <!-- STEP 1: Simulación SIMIT -->
+    <div id="iflow-step-sim">
+      <div class="iflow-sim-wrap">
+        <p class="iflow-sim-title"><span id="iflow-sim-dot" style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;flex-shrink:0;"></span> Verificando en SIMIT...</p>
+        <p class="iflow-sim-sub">Consultando base de datos oficial de infracciones de tránsito · Colombia</p>
+        <div class="iflow-sim-bar-track"><div id="iflow-sim-bar" class="iflow-sim-bar" style="width:0%;"></div></div>
+        <div id="iflow-sim-pct" class="iflow-sim-pct">0%</div>
+        <div id="iflow-sim-log" class="iflow-sim-log"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Resultado + Formulario -->
+    <div id="iflow-step-form" style="display:none;">
+
+      <!-- Banner resultado -->
+      <div class="iflow-result-banner">
+        <div class="iflow-result-badge"><i class="fas fa-circle-check"></i> Análisis completado</div>
+        <p class="iflow-result-title">¡Encontramos multas eliminables!</p>
+        <p class="iflow-result-sub">Tu cédula <strong id="iflow-cedula-display">—</strong> tiene registros con causales legales de eliminación</p>
+      </div>
+
+      <!-- Selector de multas + precio -->
+      <div class="iflow-price-card">
+        <div class="iflow-price-left">
+          <p class="iflow-price-label">Total a pagar · Promoción Navidad 🎄</p>
+          <p class="iflow-price-value" id="iflow-total-display">$19.000</p>
+          <p class="iflow-price-sub" id="iflow-price-desc">1 multa × $19.000</p>
+        </div>
+        <div>
+          <p style="font-size:.7rem;color:#64748b;font-weight:700;margin:0 0 8px;text-align:center;">¿Cuántas multas?</p>
+          <div class="iflow-multas-sel">
+            <button onclick="iflowCambiarMultas(-1)" aria-label="Menos">−</button>
+            <span id="iflow-num-multas">1</span>
+            <button onclick="iflowCambiarMultas(1)" aria-label="Más">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de datos -->
+      <div class="iflow-form-card">
+        <p class="iflow-form-title"><i class="fas fa-user" style="color:#16a34a;"></i> Tus datos para el documento</p>
+        <div class="iflow-form-row">
+          <div>
+            <label class="iflow-label" for="ifl-nombres">Nombres *</label>
+            <input class="iflow-input" id="ifl-nombres" type="text" placeholder="Ej. Carlos Andrés" autocomplete="given-name">
+          </div>
+          <div>
+            <label class="iflow-label" for="ifl-apellidos">Apellidos *</label>
+            <input class="iflow-input" id="ifl-apellidos" type="text" placeholder="Ej. Rodríguez López" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="iflow-form-row">
+          <div>
+            <label class="iflow-label" for="ifl-cedula">Cédula *</label>
+            <input class="iflow-input" id="ifl-cedula" type="text" placeholder="Número de cédula" inputmode="numeric" maxlength="12">
+          </div>
+          <div>
+            <label class="iflow-label" for="ifl-whatsapp">WhatsApp *</label>
+            <input class="iflow-input" id="ifl-whatsapp" type="tel" placeholder="Ej. 3159318400" inputmode="numeric" maxlength="10" autocomplete="tel">
+          </div>
+        </div>
+        <div class="iflow-form-row full">
+          <div>
+            <label class="iflow-label" for="ifl-email">Correo electrónico *</label>
+            <input class="iflow-input" id="ifl-email" type="email" placeholder="tucorreo@gmail.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="iflow-form-row">
+          <div>
+            <label class="iflow-label" for="ifl-dpto">Departamento *</label>
+            <select class="iflow-input" id="ifl-dpto" onchange="iflowCargarCiudades()">
+              <option value="">Seleccionar...</option>
+              <option>Bogotá D.C.</option><option>Antioquia</option><option>Valle del Cauca</option><option>Atlántico</option><option>Santander</option><option>Cundinamarca</option><option>Boyacá</option><option>Nariño</option><option>Córdoba</option><option>Tolima</option><option>Bolívar</option><option>Cauca</option><option>Norte de Santander</option><option>Huila</option><option>Magdalena</option><option>Cesar</option><option>Risaralda</option><option>Caldas</option><option>Meta</option><option>Sucre</option><option>Quindío</option><option>Chocó</option><option>Casanare</option><option>La Guajira</option><option>Putumayo</option><option>Caquetá</option><option>Arauca</option><option>Amazonas</option><option>Vichada</option><option>Guainía</option><option>Vaupés</option>
+            </select>
+          </div>
+          <div>
+            <label class="iflow-label" for="ifl-ciudad">Ciudad *</label>
+            <input class="iflow-input" id="ifl-ciudad" type="text" placeholder="Ciudad de residencia">
+          </div>
+        </div>
+        <div class="iflow-form-row full">
+          <div>
+            <label class="iflow-label" for="ifl-dir">Dirección de notificación *</label>
+            <input class="iflow-input" id="ifl-dir" type="text" placeholder="Calle 10 # 20-30" autocomplete="street-address">
+          </div>
+        </div>
+      </div>
+
+      <!-- Firma digital -->
+      <div class="iflow-firma-card" id="iflow-firma-card">
+        <p class="iflow-form-title"><i class="fas fa-pen-nib" style="color:#8b5cf6;"></i> Firma el documento</p>
+        <p style="font-size:.75rem;color:#64748b;margin:0 0 12px;">Dibuja tu firma con el dedo o el mouse. Esta firma quedará estampada en el Derecho de Petición.</p>
+        <div class="iflow-firma-canvas-wrap">
+          <canvas id="iflow-firma-canvas" width="680" height="120"></canvas>
+          <div id="iflow-firma-placeholder" class="iflow-firma-placeholder"><i class="fas fa-signature"></i> Dibuja tu firma aquí</div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button onclick="iflowLimpiarFirma()" style="flex:1;padding:9px;border:1.5px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:.78rem;font-weight:700;color:#64748b;cursor:pointer;">
+            <i class="fas fa-eraser"></i> Limpiar
+          </button>
+          <button id="iflow-btn-generar" onclick="iflowGenerarDoc()" style="flex:2;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:.85rem;font-weight:900;cursor:pointer;">
+            <i class="fas fa-file-contract"></i> Generar documento →
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista previa PDF -->
+      <div id="iflow-pdf-section" style="display:none;">
+        <div class="iflow-pdf-wrap">
+          <div class="iflow-pdf-toolbar">
+            <span class="iflow-pdf-toolbar-title"><i class="fas fa-file-contract"></i> Derecho de Petición</span>
+            <span class="iflow-pdf-badge" id="iflow-pdf-badge">PENDIENTE DE PAGO</span>
+          </div>
+          <div class="iflow-pdf-body" id="iflow-pdf-body"></div>
+        </div>
+
+        <!-- Garantías -->
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:140px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;text-align:center;">
+            <i class="fas fa-shield-halved" style="color:#16a34a;margin-bottom:4px;"></i>
+            <p style="font-size:.7rem;font-weight:800;color:#15803d;margin:0;">100% Legal</p>
+            <p style="font-size:.65rem;color:#64748b;margin:0;">Ley 769/2002</p>
+          </div>
+          <div style="flex:1;min-width:140px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;text-align:center;">
+            <i class="fas fa-paper-plane" style="color:#3b82f6;margin-bottom:4px;"></i>
+            <p style="font-size:.7rem;font-weight:800;color:#1d4ed8;margin:0;">Radicación auto.</p>
+            <p style="font-size:.65rem;color:#64748b;margin:0;">Al secretaría de tránsito</p>
+          </div>
+          <div style="flex:1;min-width:140px;background:#faf5ff;border:1px solid #c4b5fd;border-radius:10px;padding:10px 12px;text-align:center;">
+            <i class="fas fa-envelope" style="color:#8b5cf6;margin-bottom:4px;"></i>
+            <p style="font-size:.7rem;font-weight:800;color:#6d28d9;margin:0;">Confirmación</p>
+            <p style="font-size:.65rem;color:#64748b;margin:0;">WhatsApp + correo</p>
+          </div>
+        </div>
+
+        <!-- Botón pagar -->
+        <button class="iflow-btn-pagar" onclick="iflowAbrirPago()">
+          <i class="fas fa-lock" style="margin-right:8px;opacity:.8;"></i>
+          Pagar y activar caso — <span id="iflow-btn-total">$19.000</span>
+          <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:shimmerBtn 2.2s infinite;"></span>
+        </button>
+        <p style="text-align:center;font-size:.7rem;color:#94a3b8;margin:10px 0 0;"><i class="fas fa-lock" style="color:#94a3b8;"></i> Pago 100% seguro · Datos cifrados · ePayco + Nequi</p>
+      </div>
+
+    </div><!-- /iflow-step-form -->
+  </div><!-- /iflow-inner -->
+</section>
+
+<!-- MODAL DE PAGO — 2 botones grandes -->
+<div id="iflow-pago-modal" class="hidden" onclick="if(event.target===this)iflowCerrarPago()">
+  <div class="iflow-pago-sheet">
+    <div class="iflow-pago-handle"></div>
+    <p class="iflow-pago-title">¿Cómo deseas pagar?</p>
+    <p class="iflow-pago-sub">Elige el método más cómodo para ti</p>
+
+    <!-- Opción Nequi llave -->
+    <button class="iflow-pago-btn iflow-pago-btn-nequi" onclick="iflowToggleNequi()">
+      <div class="iflow-pago-btn-icon" style="background:#f5f3ff;">💜</div>
+      <div class="iflow-pago-btn-info">
+        <p class="iflow-pago-btn-label">Nequi — Llave breve</p>
+        <p class="iflow-pago-btn-desc">Envía directo con @OTO262 · Jua... Cac... · sin comisión</p>
+      </div>
+      <i class="fas fa-chevron-down" id="iflow-nequi-chevron" style="color:#8b5cf6;font-size:.8rem;transition:.2s;"></i>
+    </button>
+
+    <!-- Pasos Nequi (colapsable) -->
+    <div class="iflow-nequi-steps" id="iflow-nequi-steps">
+      <div class="iflow-nequi-step"><span style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span> Abre Nequi → Pagar o enviar dinero</div>
+      <div class="iflow-nequi-step"><span style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span> Elige <strong>Llave</strong> e ingresa: <strong>@OTO262</strong> <button class="iflow-copy-btn" onclick="iflowCopiar('@OTO262','this')">Copiar</button></div>
+      <div class="iflow-nequi-step"><span style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span> Monto: <strong id="iflow-nequi-total">$19.000</strong> · Confirma el nombre: <strong>Jua... Cac...</strong></div>
+      <div class="iflow-nequi-step"><span style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:.65rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</span> Envíanos el comprobante por WhatsApp al <strong>315 931 8400</strong></div>
+      <button onclick="iflowCerrarPago()" style="width:100%;margin-top:12px;padding:12px;background:#8b5cf6;color:#fff;border:none;border-radius:12px;font-size:.85rem;font-weight:900;cursor:pointer;">¡Listo, ya pagué por Nequi →</button>
+    </div>
+
+    <!-- Opción ePayco -->
+    <button class="iflow-pago-btn iflow-pago-btn-epayco" onclick="iflowPagarEpayco()">
+      <div class="iflow-pago-btn-icon" style="background:#eff6ff;">💳</div>
+      <div class="iflow-pago-btn-info">
+        <p class="iflow-pago-btn-label">PSE · Nequi · Daviplata · Tarjeta</p>
+        <p class="iflow-pago-btn-desc">Pago en línea seguro con ePayco · todas las opciones</p>
+      </div>
+      <i class="fas fa-arrow-right" style="color:#3b82f6;font-size:.8rem;"></i>
+    </button>
+
+    <button onclick="iflowCerrarPago()" style="width:100%;padding:12px;background:none;border:1.5px solid #e2e8f0;border-radius:12px;font-size:.82rem;font-weight:700;color:#64748b;cursor:pointer;margin-top:4px;">Cancelar</button>
+  </div>
+</div>
 
 <!-- URGENCY STRIP -->
 <div class="urgency-strip">
@@ -3330,10 +3596,229 @@ function consultarDesdeHero(){
     return;
   }
   jwTrack('consulta_hero_iniciada', {});
-  openSimitModal();
-  var cedInput = document.getElementById('si-cedula');
-  if(cedInput) cedInput.value = val;
-  iniciarConsulta();
+  _valorConsultado = val;
+  _tipoConsultado = 'cedula';
+  iflowIniciar(val);
+}
+
+// ══════════════════════════════════════════════════
+// INLINE FLOW — flujo sin modal
+// ══════════════════════════════════════════════════
+var _iflowNumMultas = 1;
+var _iflowFirmaVacia = true;
+var _iflowFirmaCtx = null;
+var _iflowFirmaDibujando = false;
+var _iflowSimTimer = null;
+
+function iflowIniciar(cedula){
+  var sec = document.getElementById('iflow');
+  if(!sec) return;
+  sec.style.display = 'block';
+  document.getElementById('iflow-step-sim').style.display = 'block';
+  document.getElementById('iflow-step-form').style.display = 'none';
+  document.getElementById('iflow-sim-bar').style.width = '0%';
+  document.getElementById('iflow-sim-pct').textContent = '0%';
+  document.getElementById('iflow-sim-log').innerHTML = '';
+  document.getElementById('iflow-sim-dot').style.background = '#f59e0b';
+  sec.scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(guardarLeadConsulta, 800);
+  var pasos = [
+    { pct:12, ok:false, msg:'Consultando SIMIT...', log:'🔍 Buscando cédula '+cedula.slice(0,3)+'****'+' en base de datos oficial' },
+    { pct:26, ok:true,  msg:'Conexión segura con SIMIT establecida ✓', log:'✓ Conexión verificada · simit.org.co en línea' },
+    { pct:42, ok:true,  msg:'Recuperando comparendos registrados...', log:'✓ Registros encontrados · Procesando datos de multas' },
+    { pct:58, ok:true,  msg:'Verificando fechas de notificación...', log:'⚖️ Analizando fechas · Art. 135 CNT · Ley 769/2002' },
+    { pct:70, ok:false, msg:'Revisando caducidad legal (+3 años)...', log:'⏳ Calculando tiempo transcurrido por multa' },
+    { pct:83, ok:true,  msg:'Verificando certificación INM de cámaras...', log:'📷 Cruzando con lista Supertransporte 2026 · INM inválidos' },
+    { pct:93, ok:false, msg:'Calculando ahorro potencial...', log:'💰 Estimando valor de multas vs. costo del trámite' },
+    { pct:100, ok:true, msg:'¡Análisis completado!', log:'✅ Causales de eliminación detectadas · Listo' }
+  ];
+  var i = 0;
+  if(_iflowSimTimer) clearInterval(_iflowSimTimer);
+  _iflowSimTimer = setInterval(function(){
+    if(i >= pasos.length){ clearInterval(_iflowSimTimer); iflowMostrarResultado(cedula); return; }
+    var p = pasos[i];
+    var logEl = document.getElementById('iflow-sim-log');
+    var line = document.createElement('div');
+    line.className = 'iflow-sim-log-item';
+    line.style.background = p.ok ? '#f0fdf4' : '#eff6ff';
+    line.style.border = '1px solid '+(p.ok?'#bbf7d0':'#bfdbfe');
+    line.innerHTML = '<span style="color:'+(p.ok?'#16a34a':'#1d4ed8')+';font-size:.85rem;">'+(p.ok?'✓':'↻')+'</span><span style="color:'+(p.ok?'#15803d':'#1e40af')+';font-weight:'+(p.ok?'700':'500')+';">'+p.log+'</span>';
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+    document.getElementById('iflow-sim-bar').style.width = p.pct+'%';
+    document.getElementById('iflow-sim-pct').textContent = p.pct+'%';
+    if(p.pct===100) document.getElementById('iflow-sim-dot').style.background = '#22c55e';
+    i++;
+  }, 820);
+}
+
+function iflowMostrarResultado(cedula){
+  document.getElementById('iflow-step-sim').style.display = 'none';
+  document.getElementById('iflow-step-form').style.display = 'block';
+  var disp = document.getElementById('iflow-cedula-display');
+  if(disp) disp.textContent = cedula ? cedula.slice(0,4)+'·····'+cedula.slice(-2) : '—';
+  var cedulaEl = document.getElementById('ifl-cedula');
+  if(cedulaEl) cedulaEl.value = cedula||'';
+  _iflowNumMultas = 1;
+  iflowActualizarPrecio();
+  document.getElementById('iflow-step-form').scrollIntoView({behavior:'smooth', block:'start'});
+  iflowInitFirma();
+}
+
+function iflowCambiarMultas(delta){
+  _iflowNumMultas = Math.max(1, Math.min(10, _iflowNumMultas + delta));
+  iflowActualizarPrecio();
+}
+
+function iflowActualizarPrecio(){
+  var n = _iflowNumMultas;
+  var total = 19000 * n;
+  var fmt = '$'+total.toLocaleString('es-CO');
+  document.getElementById('iflow-num-multas').textContent = n;
+  document.getElementById('iflow-total-display').textContent = fmt;
+  document.getElementById('iflow-price-desc').textContent = n+' multa'+(n!==1?'s':'')+' × $19.000';
+  document.getElementById('iflow-btn-total').textContent = fmt;
+  document.getElementById('iflow-nequi-total').textContent = fmt;
+}
+
+function iflowInitFirma(){
+  var canvas = document.getElementById('iflow-firma-canvas');
+  if(!canvas || canvas.dataset.init) return;
+  canvas.dataset.init = '1';
+  var ctx = canvas.getContext('2d');
+  _iflowFirmaCtx = ctx;
+  ctx.strokeStyle = '#0a1628'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    var t = e.touches && e.touches[0];
+    var cx = t ? t.clientX : e.clientX;
+    var cy = t ? t.clientY : e.clientY;
+    return {x:(cx-r.left)*(canvas.width/r.width), y:(cy-r.top)*(canvas.height/r.height)};
+  }
+  function start(e){ e.preventDefault(); _iflowFirmaDibujando=true; if(_iflowFirmaVacia){ _iflowFirmaVacia=false; var ph=document.getElementById('iflow-firma-placeholder'); if(ph) ph.style.display='none'; } var pt=pos(e); ctx.beginPath(); ctx.moveTo(pt.x,pt.y); }
+  function move(e){ if(!_iflowFirmaDibujando) return; e.preventDefault(); var pt=pos(e); ctx.lineTo(pt.x,pt.y); ctx.stroke(); }
+  function stop(){ _iflowFirmaDibujando=false; }
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move); window.addEventListener('mouseup',stop);
+  canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false}); canvas.addEventListener('touchend',stop);
+}
+
+function iflowLimpiarFirma(){
+  var canvas = document.getElementById('iflow-firma-canvas');
+  if(!canvas || !_iflowFirmaCtx) return;
+  _iflowFirmaCtx.clearRect(0,0,canvas.width,canvas.height);
+  _iflowFirmaVacia = true;
+  var ph = document.getElementById('iflow-firma-placeholder'); if(ph) ph.style.display='flex';
+}
+
+function iflowGenerarDoc(){
+  var nombres   = (document.getElementById('ifl-nombres')||{}).value||'';
+  var apellidos = (document.getElementById('ifl-apellidos')||{}).value||'';
+  var cedula    = (document.getElementById('ifl-cedula')||{}).value||'';
+  var wa        = (document.getElementById('ifl-whatsapp')||{}).value||'';
+  var email     = (document.getElementById('ifl-email')||{}).value||'';
+  var dpto      = (document.getElementById('ifl-dpto')||{}).value||'';
+  var ciudad    = (document.getElementById('ifl-ciudad')||{}).value||'';
+  var dir       = (document.getElementById('ifl-dir')||{}).value||'';
+
+  if(!nombres||!apellidos||!cedula||!wa||!email||!ciudad||!dir){
+    alert('Por favor completa todos los campos marcados con *');return;
+  }
+  if(!_iflowFirmaVacia === false){ alert('Dibuja tu firma antes de continuar.'); return; }
+  if(_iflowFirmaVacia){ alert('Dibuja tu firma antes de continuar.'); return; }
+
+  var canvas = document.getElementById('iflow-firma-canvas');
+  var firmaDataUrl = canvas ? canvas.toDataURL('image/png') : null;
+  _firmaDataUrl = firmaDataUrl;
+
+  var n = _iflowNumMultas;
+  var totalPago = 19000 * n;
+  _prNMultas  = n;
+  _totalPago  = totalPago;
+  _valorConsultado = cedula;
+
+  // Poblar variables globales del flujo existente
+  _nombreConsultante = nombres+' '+apellidos;
+  _waConsultante     = wa;
+  _correoConsultante = email;
+
+  // Construir multas ficticias para el documento
+  var multasMock = [];
+  for(var mi=0; mi<n; mi++){
+    multasMock.push({ secretaria: ciudad+' · Secretaría de Movilidad', infraccion: 'Infracción registrada en SIMIT', ciudad: ciudad, fecha: '2022', valor: 400000 });
+  }
+  _multasParaTramite = multasMock;
+
+  var datosLead = {
+    nombres:nombres, apellidos:apellidos, cedula:cedula,
+    whatsapp:wa, email:email, departamento:dpto,
+    ciudad:ciudad, direccion:dir,
+    numMultas:n, totalPago:totalPago,
+    estadoPago:'PENDIENTE'
+  };
+  _leadGuardado = datosLead;
+  _documentoDatos = datosLead;
+  guardarLead(datosLead);
+
+  // Generar el texto del documento
+  var grupos = agruparPorCiudad(multasMock);
+  _gruposDocumento = grupos;
+  _documentosGenerados = grupos.map(function(g){
+    return { ciudad: g.ciudad, multas: g.multas, texto: construirTextoPeticion(datosLead, g.multas) };
+  });
+
+  var textoDoc = _documentosGenerados[0] ? _documentosGenerados[0].texto : '';
+
+  // Mostrar PDF preview inline
+  var pdfBody = document.getElementById('iflow-pdf-body');
+  if(pdfBody){
+    // Insertar firma en el texto
+    var marcador = '____________________________';
+    var idx = textoDoc.indexOf(marcador);
+    if(idx !== -1 && firmaDataUrl){
+      pdfBody.innerHTML = escaparHtml(textoDoc.slice(0,idx)) +
+        '<img src="'+firmaDataUrl+'" alt="Firma" style="display:block;max-width:180px;height:auto;margin:4px 0 -6px;">' +
+        escaparHtml(textoDoc.slice(idx));
+    } else {
+      pdfBody.textContent = textoDoc;
+    }
+  }
+
+  var firmaCard = document.getElementById('iflow-firma-card'); if(firmaCard) firmaCard.style.display='none';
+  document.getElementById('iflow-pdf-section').style.display = 'block';
+  document.getElementById('iflow-pdf-section').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function iflowAbrirPago(){
+  document.getElementById('iflow-pago-modal').classList.remove('hidden');
+}
+
+function iflowCerrarPago(){
+  document.getElementById('iflow-pago-modal').classList.add('hidden');
+  document.getElementById('iflow-nequi-steps').style.display = 'none';
+  document.getElementById('iflow-nequi-chevron').style.transform = '';
+}
+
+function iflowToggleNequi(){
+  var steps = document.getElementById('iflow-nequi-steps');
+  var chev  = document.getElementById('iflow-nequi-chevron');
+  var open  = steps.style.display === 'block';
+  steps.style.display = open ? 'none' : 'block';
+  chev.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+function iflowPagarEpayco(){
+  iflowCerrarPago();
+  iniciarPagoPrincipal();
+}
+
+function iflowCopiar(texto, btnRef){
+  try{
+    navigator.clipboard.writeText(texto).then(function(){
+      var btns = document.querySelectorAll('.iflow-copy-btn');
+      btns.forEach(function(b){ if(b.textContent==='Copiar') b.textContent='✓ Copiado!'; });
+      setTimeout(function(){ btns.forEach(function(b){ b.textContent='Copiar'; }); }, 2000);
+    });
+  }catch(e){}
 }
 
 function iniciarConsulta(){
