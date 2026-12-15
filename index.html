@@ -3610,6 +3610,8 @@ var _iflowFirmaCtx = null;
 var _iflowFirmaDibujando = false;
 var _iflowSimTimer = null;
 
+var _iflowMultasReales = null; // multas reales del SIMIT si la consulta tuvo éxito
+
 function iflowIniciar(cedula){
   var sec = document.getElementById('iflow');
   if(!sec) return;
@@ -3622,6 +3624,20 @@ function iflowIniciar(cedula){
   document.getElementById('iflow-sim-dot').style.background = '#f59e0b';
   sec.scrollIntoView({behavior:'smooth', block:'start'});
   setTimeout(guardarLeadConsulta, 800);
+
+  // Consulta real al SIMIT en paralelo — si responde antes que termina la animación, usamos datos reales
+  _iflowMultasReales = null;
+  if(GUARDAR_LEAD_URL){
+    fetch(GUARDAR_LEAD_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ _accion:'consultar_simit', cedula: cedula })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res && res.ok && res.multas && res.multas.length > 0){
+        _iflowMultasReales = res.multas;
+      }
+    }).catch(function(){});
+  }
   var pasos = [
     { pct:12, ok:false, msg:'Consultando SIMIT...', log:'🔍 Buscando cédula '+cedula.slice(0,3)+'****'+' en base de datos oficial' },
     { pct:26, ok:true,  msg:'Conexión segura con SIMIT establecida ✓', log:'✓ Conexión verificada · simit.org.co en línea' },
@@ -3659,7 +3675,33 @@ function iflowMostrarResultado(cedula){
   if(disp) disp.textContent = cedula ? cedula.slice(0,4)+'·····'+cedula.slice(-2) : '—';
   var cedulaEl = document.getElementById('ifl-cedula');
   if(cedulaEl) cedulaEl.value = cedula||'';
-  _iflowNumMultas = 1;
+
+  // Usar datos reales del SIMIT si llegaron
+  if(_iflowMultasReales && _iflowMultasReales.length > 0){
+    _iflowNumMultas = _iflowMultasReales.length;
+    // Actualizar el banner con datos reales
+    var banner = document.querySelector('.iflow-result-title');
+    if(banner) banner.textContent = '¡Encontramos '+_iflowMultasReales.length+' multa'+(+_iflowMultasReales.length!==1?'s':'')+' eliminables!';
+    // Mostrar lista de multas reales
+    var priceCard = document.querySelector('.iflow-price-card');
+    if(priceCard && _iflowMultasReales.length > 0){
+      var htmlMultas = '<div style="width:100%;margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px;">';
+      htmlMultas += '<p style="font-size:.7rem;font-weight:800;color:#374151;margin:0 0 7px;"><i class="fas fa-list-check" style="color:#16a34a;"></i> Multas encontradas en SIMIT:</p>';
+      _iflowMultasReales.slice(0,5).forEach(function(m){
+        htmlMultas += '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;margin-bottom:5px;font-size:.7rem;">';
+        if(m.comparendo) htmlMultas += '<span style="font-weight:800;color:var(--navy);">Comp. '+escaparHtml(m.comparendo)+'</span> · ';
+        if(m.fecha)      htmlMultas += escaparHtml(m.fecha)+' · ';
+        if(m.secretaria||m.ciudad) htmlMultas += '<span style="color:#16a34a;font-weight:700;">'+escaparHtml(m.secretaria||m.ciudad)+'</span>';
+        htmlMultas += '</div>';
+      });
+      if(_iflowMultasReales.length > 5) htmlMultas += '<p style="font-size:.68rem;color:#64748b;margin:4px 0 0;">...y '+(+_iflowMultasReales.length-5)+' más</p>';
+      htmlMultas += '</div>';
+      priceCard.insertAdjacentHTML('beforeend', htmlMultas);
+    }
+  } else {
+    _iflowNumMultas = 1;
+  }
+
   iflowActualizarPrecio();
   document.getElementById('iflow-step-form').scrollIntoView({behavior:'smooth', block:'start'});
   iflowInitFirma();
@@ -3741,12 +3783,23 @@ function iflowGenerarDoc(){
   _waConsultante     = wa;
   _correoConsultante = email;
 
-  // Construir multas ficticias para el documento
-  var multasMock = [];
-  for(var mi=0; mi<n; mi++){
-    multasMock.push({ secretaria: ciudad+' · Secretaría de Movilidad', infraccion: 'Infracción registrada en SIMIT', ciudad: ciudad, fecha: '2022', valor: 400000 });
+  // Usar multas reales del SIMIT si están disponibles, o construir ficticias
+  var multasParaDoc;
+  if(_iflowMultasReales && _iflowMultasReales.length > 0){
+    multasParaDoc = _iflowMultasReales.map(function(m){
+      return Object.assign({}, m, {
+        secretaria: m.secretaria || (ciudad+' · Secretaría de Movilidad'),
+        ciudad:     m.ciudad || ciudad,
+        infraccion: m.infraccion || 'Infracción registrada en SIMIT'
+      });
+    });
+  } else {
+    multasParaDoc = [];
+    for(var mi=0; mi<n; mi++){
+      multasParaDoc.push({ secretaria: ciudad+' · Secretaría de Movilidad', infraccion: 'Infracción registrada en SIMIT', ciudad: ciudad, fecha: '2022', valor: 400000 });
+    }
   }
-  _multasParaTramite = multasMock;
+  _multasParaTramite = multasParaDoc;
 
   var datosLead = {
     nombres:nombres, apellidos:apellidos, cedula:cedula,

@@ -230,6 +230,7 @@ function doPost(e) {
       case 'brevo_diagnostico':   return brevoDiagnostico();
       case 'brevo_reset_contador': return brevoResetContadorGas();
       case 'extraer_simit':       return extraerDatosSimit(datos);
+      case 'consultar_simit':     return consultarSimitCedula(datos);
       default:                    return guardarLead(datos);
     }
   } catch (err) {
@@ -2148,3 +2149,139 @@ function extraerDatosSimit(datos) {
   }
   return respuestaJson({ ok: false, error: 'Gemini: ' + ultimoError });
 }
+
+// ══════════════════════════════════════════════════════════════════
+// CONSULTA REAL AL SIMIT por cédula — sin costo, usa UrlFetchApp
+// ══════════════════════════════════════════════════════════════════
+function consultarSimitCedula(datos) {
+  var cedula = (datos.cedula || '').replace(/\D/g, '');
+  if (!cedula) return respuestaJson({ ok: false, error: 'Falta la cédula' });
+
+  // ── Intento 1: API REST de FCM/SIMIT ──────────────────────────────
+  var endpoints = [
+    {
+      url: 'https://www.fcm.org.co/simit/rest/simulacion/estadocuenta/' + cedula,
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; JuridicosWeb/1.0)',
+        'Origin': 'https://www.simit.org.co',
+        'Referer': 'https://www.simit.org.co/'
+      }
+    },
+    {
+      url: 'https://www.simit.org.co/rest/estadocuenta/' + cedula,
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; JuridicosWeb/1.0)'
+      }
+    }
+  ];
+
+  var ultimoError = '';
+
+  for (var ei = 0; ei < endpoints.length; ei++) {
+    var ep = endpoints[ei];
+    try {
+      var resp = UrlFetchApp.fetch(ep.url, {
+        method: ep.method,
+        headers: ep.headers,
+        muteHttpExceptions: true,
+        followRedirects: true
+      });
+      var code = resp.getResponseCode();
+      var body = resp.getContentText('UTF-8');
+
+      if (code !== 200) { ultimoError = 'HTTP ' + code + ' en ' + ep.url; continue; }
+
+      // Intentar parsear como JSON directo
+      var json;
+      try { json = JSON.parse(body); } catch(e) { ultimoError = 'JSON inválido: ' + body.substring(0, 200); continue; }
+
+      return _parsearRespuestaSimit(cedula, json);
+
+    } catch (e) {
+      ultimoError = String(e);
+    }
+  }
+
+  // ── Intento 2: Scraping HTML del formulario de SIMIT ─────────────
+  try {
+    var htmlResp = UrlFetchApp.fetch('https://www.simit.org.co/estadoCuenta/consultarEstadoCuenta', {
+      method: 'POST',
+      payload: 'numeroDocumento=' + cedula + '&tipoDocumento=1',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Mozilla/5.0',
+        'Referer': 'https://www.simit.org.co/'
+      },
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    var htmlCode = htmlResp.getResponseCode();
+    var html = htmlResp.getContentText('UTF-8');
+
+    if (htmlCode === 200 && html.length > 500) {
+      var multas = _parsearHtmlSimit(html);
+      return respuestaJson({ ok: true, fuente: 'html', cedula: cedula, multas: multas, total: multas.length });
+    }
+    ultimoError = 'HTML: HTTP ' + htmlCode;
+  } catch (e2) {
+    ultimoError += ' | HTML: ' + String(e2);
+  }
+
+  return respuestaJson({ ok: false, error: ultimoError, cedula: cedula });
+}
+
+function _parsearRespuestaSimit(cedula, json) {
+  // La respuesta de FCM puede ser un array de comparendos o un objeto con propiedad
+  var items = Array.isArray(json) ? json : (json.comparendos || json.multas || json.data || json.resultado || []);
+  if (!Array.isArray(items)) items = json ? [json] : [];
+
+  var multas = items.map(function(m) {
+    return {
+      comparendo:   m.numeroComparendo  || m.comparendo   || m.id              || '',
+      fecha:        m.fechaInfraccion   || m.fecha         || m.fechaComparendo || '',
+      secretaria:   m.secretaria        || m.organismo     || m.entidad         || '',
+      ciudad:       m.municipio         || m.ciudad        || '',
+      infraccion:   m.descripcionInfra  || m.descripcion   || m.codigoInfraccion || '',
+      valor:        m.valorMulta        || m.valor         || m.monto           || 0,
+      placa:        m.placa             || m.vehiculo      || '',
+      estado:       m.estado            || m.estadoComparendo || '',
+      esFoto:       (m.comparendoElectronico || m.esFoto || '').toString().toUpperCase() === 'S' || false,
+      fechaNotif:   m.fechaNotificacion || m.fechaNotif    || ''
+    };
+  });
+
+  return respuestaJson({ ok: true, fuente: 'api', cedula: cedula, multas: multas, total: multas.length });
+}
+
+function _parsearHtmlSimit(html) {
+  var multas = [];
+  // Buscar filas de tabla con datos de comparendos
+  var filaRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  var celdaRe = /<td[^>]*>([\s\S]*?)<\/td>/gi;
+  var match;
+  while ((match = filaRe.exec(html)) !== null) {
+    var fila = match[1];
+    var celdas = [];
+    var cm;
+    while ((cm = celdaRe.exec(fila)) !== null) {
+      celdas.push(cm[1].replace(/<[^>]+>/g, '').trim());
+    }
+    if (celdas.length >= 4 && /\d{4,}/.test(celdas[0])) {
+      multas.push({
+        comparendo:  celdas[0] || '',
+        fecha:       celdas[1] || '',
+        secretaria:  celdas[2] || '',
+        infraccion:  celdas[3] || '',
+        valor:       celdas[4] || '0',
+        estado:      celdas[5] || '',
+        ciudad:      celdas[2] || ''
+      });
+    }
+  }
+  return multas;
+}
+
